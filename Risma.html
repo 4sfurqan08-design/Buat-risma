@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Risma</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f3f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Bunga Jatuh */
+        .flower-bg {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 22px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        /* Input PIN Section */
+        .pin-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 90%;
+            width: 320px;
+            text-align: center;
+            z-index: 100;
+        }
+
+        .pin-card h2 { color: #8b0032; margin-bottom: 12px; font-size: 20px; }
+        .pin-card p { color: #555; font-size: 14px; }
+        .pin-card input {
+            padding: 12px;
+            border: 2px solid #e0b0b8;
+            border-radius: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+            margin: 15px 0;
+            outline: none;
+        }
+        .pin-card button {
+            background: #8b0032;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Container Tampilan Utama */
+        .content-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* Animasi Awan */
+        .cloud {
+            position: absolute;
+            font-size: 65px;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .cloud-left { top: 12%; left: -100px; animation: slideFromLeft 1.2s ease-out forwards; }
+        .cloud-right { top: 18%; right: -100px; animation: slideFromRight 1.2s ease-out forwards; }
+
+        @keyframes slideFromLeft { to { left: 8%; } }
+        @keyframes slideFromRight { to { right: 8%; } }
+
+        /* Vektor Surat */
+        .mail-icon {
+            width: 130px;
+            height: auto;
+            margin-bottom: 15px;
+            animation: popUp 1s ease-out forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.3); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .maaf-text {
+            font-size: 42px;
+            font-weight: 900;
+            color: #700020;
+            letter-spacing: 4px;
+            font-family: 'Arial Black', sans-serif;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.6s forwards;
+        }
+
+        .sub-text {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+            padding: 0 25px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+        }
+
+        /* Area Tombol Pilihan */
+        .btn-group {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.3s forwards;
+        }
+
+        .btn-choice {
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes { background-color: #ff4d6d; color: white; }
+        .btn-no { background-color: #e0e0e0; color: #555; }
+
+        /* Pesan Akhir (Yey) */
+        .final-message {
+            font-size: 26px;
+            font-weight: bold;
+            color: #d63384;
+            margin-top: 20px;
+            text-align: center;
+            animation: popUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="flowerContainer"></div>
+
+    <!-- Tampilan Input PIN -->
+    <div class="pin-card" id="pinSection">
+        <h2>KODE RAHASIA 🔒</h2>
+        <p>Masukkan kode rahasia:</p>
+        <input type="password" id="pinInput" placeholder="201124">
+        <button onclick="checkPin()">Buka Pesan</button>
+        <p id="errorMsg" style="color: red; margin-top: 10px;" class="hidden">Kode salah, coba lagi ya!</p>
+    </div>
+
+    <!-- Tampilan Surat & Pilihan -->
+    <div class="content-wrapper hidden" id="contentSection">
+        <div class="cloud cloud-left">☁️</div>
+        <div class="cloud cloud-right">☁️</div>
+
+        <svg class="mail-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="12" width="56" height="40" rx="6" fill="#FBC02D" opacity="0.3"/>
+            <path d="M6 14L32 34L58 14" stroke="#8B0032" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="4" y="12" width="56" height="40" rx="6" stroke="#8B0032" stroke-width="4"/>
+        </svg>
+
+        <div class="maaf-text">MAAF..</div>
+        <div class="sub-text">Aku berjanji tidak akan mengulanginya lagi.</div>
+
+        <!-- Tombol Pilihan -->
+        <div class="btn-group" id="btnGroup">
+            <button class="btn-choice btn-yes" onclick="forgive()">Maafin</button>
+            <button class="btn-choice btn-no" id="noBtn" onclick="handleNo()">Nggak</button>
+        </div>
+
+        <!-- Tempat Teks Yey -->
+        <div class="final-message hidden" id="finalMsg">
+            🌸 Yeyy makasih sayangku! ❤️ 🌸
+        </div>
+    </div>
+
+    <script>
+        // Efek Bunga Jatuh
+        const flowers = ['🌸', '🌺', '🌹', '🌼', '🌻'];
+        function createFlowers() {
+            const flowerDiv = document.getElementById('flowerContainer');
+            for (let i = 0; i < 20; i++) {
+                let flower = document.createElement('div');
+                flower.className = 'flower-bg';
+                flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                flower.style.animationDelay = Math.random() * 2 + 's';
+                flowerDiv.appendChild(flower);
+            }
+        }
+        createFlowers();
+
+        // Cek PIN
+        function checkPin() {
+            const pin = document.getElementById('pinInput').value;
+            if (pin === "201124") {
+                document.getElementById('pinSection').classList.add('hidden');
+                document.getElementById('contentSection').classList.remove('hidden');
+            } else {
+                document.getElementById('errorMsg').classList.remove('hidden');
+            }
+        }
+
+        // Aksi Tombol Memaafkan
+        function forgive() {
+            document.getElementById('btnGroup').classList.add('hidden');
+            document.getElementById('finalMsg').classList.remove('hidden');
+        }
+
+        // Aksi Tombol Nggak
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            if (noBtn.innerText === "Nggak") {
+                noBtn.innerText = "Harus Maafin! 😜";
+                noBtn.classList.remove('btn-no');
+                noBtn.classList.add('btn-yes');
+            } else {
+                forgive();
+            }
+        }
+    </script>
+
+</body>
+</html>
